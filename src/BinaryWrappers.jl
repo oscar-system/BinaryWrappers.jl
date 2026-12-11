@@ -33,9 +33,10 @@ function shell_script_wrapper_contents(libpath::String, sourcebinary::String)
         """
 end
 
-# defined in Perl_jllExt
-function perl_script_wrapper_contents(_, _)
-    error("`perl_script_wrapper_contents` needs `Perl_jll` to be loaded.")
+# overridden in Perl_jllExt; without it, the shebang picks the system perl,
+# as with `run` on the script
+function perl_script_wrapper_contents(libpath, sourcebinary)
+    return wrapper_contents(libpath, sourcebinary)
 end
 
 # use @generate_wrappers instead to automatically deduce the calling module
